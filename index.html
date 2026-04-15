@@ -265,6 +265,15 @@
     .fu.vis { opacity: 1; transform: translateY(0); }
     .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; } .d4 { transition-delay: .4s; }
 
+    /* ── LANG TOGGLE ── */
+    .lang-toggle { display: flex; align-items: center; gap: 2px; background: var(--c-surface2); border: 1px solid var(--c-border); border-radius: var(--r-sm); padding: 3px; flex-shrink: 0; }
+    .lang-btn { padding: 5px 10px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--c-muted); border-radius: 4px; transition: color var(--tr), background var(--tr); }
+    .lang-btn.active { background: var(--c-primary); color: #000; }
+    .lang-btn:hover:not(.active) { color: var(--c-text); }
+    @media (max-width: 900px) { .lang-toggle { display: none; } }
+    .lang-toggle-mobile { display: none; justify-content: center; }
+    @media (max-width: 900px) { .lang-toggle-mobile { display: flex; gap: 2px; background: var(--c-surface2); border: 1px solid var(--c-border); border-radius: var(--r-sm); padding: 3px; margin-top: 24px; width: 100%; max-width: 360px; } .lang-toggle-mobile .lang-btn { flex: 1; padding: 12px; font-size: 14px; text-align: center; } }
+
     /* ── BACK TO TOP ── */
     .back-top { position: fixed; bottom: 32px; right: 32px; width: 44px; height: 44px; background: var(--c-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000; box-shadow: 0 4px 20px rgba(0,200,255,.4); opacity: 0; visibility: hidden; transition: opacity var(--tr), transform var(--tr), visibility var(--tr); z-index: 90; }
     .back-top.show { opacity: 1; visibility: visible; }
@@ -292,7 +301,7 @@
 
         <!-- About -->
         <li class="nav__item" role="listitem">
-          <a href="#about" class="nav__link">About</a>
+          <a href="#about" class="nav__link" data-i18n="nav.about">About</a>
         </li>
 
         <!-- Services dropdown -->
@@ -302,13 +311,13 @@
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </a>
           <div class="nav__dropdown" role="menu">
-            <a href="#svc-group" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Group Runs</a>
-            <a href="#svc-coaching" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Personal Coaching</a>
-            <a href="#svc-race" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Race Prep</a>
+            <a href="#svc-group" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="svc1.title">Group Runs</span></a>
+            <a href="#svc-coaching" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span data-i18n="svc2.title">Personal Coaching</span></a>
+            <a href="#svc-race" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="svc3.title">Race Prep</span></a>
             <div class="nav__drop-divider"></div>
-            <a href="#svc-strength" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Strength &amp; Conditioning</a>
-            <a href="#svc-community" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Community Events</a>
-            <a href="#svc-nutrition" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M20 2v4h4"/><path d="M20 6a6 6 0 0 0-6-6"/></svg>Nutrition &amp; Recovery</a>
+            <a href="#svc-strength" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg><span data-i18n="svc4.title">Strength &amp; Conditioning</span></a>
+            <a href="#svc-community" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="svc5.title">Community Events</span></a>
+            <a href="#svc-nutrition" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M20 2v4h4"/><path d="M20 6a6 6 0 0 0-6-6"/></svg><span data-i18n="svc6.title">Nutrition &amp; Recovery</span></a>
           </div>
         </li>
 
@@ -319,9 +328,9 @@
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </a>
           <div class="nav__dropdown" role="menu">
-            <a href="#plan-starter" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Starter Wave — Beginner</a>
-            <a href="#plan-build" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Build Wave — Intermediate</a>
-            <a href="#plan-elite" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Elite Wave — Advanced</a>
+            <a href="#plan-starter" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span data-i18n="nav.train.starter">Starter Wave — Beginner</span></a>
+            <a href="#plan-build" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span data-i18n="nav.train.build">Build Wave — Intermediate</span></a>
+            <a href="#plan-elite" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span data-i18n="nav.train.elite">Elite Wave — Advanced</span></a>
           </div>
         </li>
 
@@ -337,7 +346,12 @@
 
       </ul>
 
-      <a href="#join" class="nav__cta">Join the Team</a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+      </div>
+
+      <a href="#join" class="nav__cta" data-i18n="nav.cta">Join the Team</a>
 
       <button class="nav__menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
@@ -351,30 +365,35 @@
   <button class="nav__mobile-close" id="menuClose" aria-label="Close menu">&times;</button>
 
   <div class="nav__mobile-section">
-    <div class="nav__mobile-heading">Navigate</div>
-    <a href="#about" class="nav__mobile-link" onclick="closeMenu()">About</a>
-    <a href="#events" class="nav__mobile-link" onclick="closeMenu()">Events</a>
-    <a href="#testimonials" class="nav__mobile-link" onclick="closeMenu()">Members</a>
+    <div class="nav__mobile-heading" data-i18n="mob.nav">Navigate</div>
+    <a href="#about" class="nav__mobile-link" onclick="closeMenu()" data-i18n="nav.about">About</a>
+    <a href="#events" class="nav__mobile-link" onclick="closeMenu()" data-i18n="nav.events">Events</a>
+    <a href="#testimonials" class="nav__mobile-link" onclick="closeMenu()" data-i18n="nav.members">Members</a>
   </div>
 
   <div class="nav__mobile-section">
-    <div class="nav__mobile-heading">Services</div>
-    <a href="#svc-group" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Group Runs</a>
-    <a href="#svc-coaching" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Personal Coaching</a>
-    <a href="#svc-race" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Race Prep</a>
-    <a href="#svc-strength" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>Strength &amp; Conditioning</a>
-    <a href="#svc-community" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Community Events</a>
-    <a href="#svc-nutrition" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>Nutrition &amp; Recovery</a>
+    <div class="nav__mobile-heading" data-i18n="nav.services">Services</div>
+    <a href="#svc-group" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span data-i18n="svc1.title">Group Runs</span></a>
+    <a href="#svc-coaching" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span data-i18n="svc2.title">Personal Coaching</span></a>
+    <a href="#svc-race" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="svc3.title">Race Prep</span></a>
+    <a href="#svc-strength" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg><span data-i18n="svc4.title">Strength &amp; Conditioning</span></a>
+    <a href="#svc-community" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="svc5.title">Community Events</span></a>
+    <a href="#svc-nutrition" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg><span data-i18n="svc6.title">Nutrition &amp; Recovery</span></a>
   </div>
 
   <div class="nav__mobile-section">
-    <div class="nav__mobile-heading">Training Plans</div>
-    <a href="#plan-starter" class="nav__mobile-link" onclick="closeMenu()">Starter Wave</a>
-    <a href="#plan-build" class="nav__mobile-link" onclick="closeMenu()">Build Wave</a>
-    <a href="#plan-elite" class="nav__mobile-link" onclick="closeMenu()">Elite Wave</a>
+    <div class="nav__mobile-heading" data-i18n="plan.eyebrow">Training Plans</div>
+    <a href="#plan-starter" class="nav__mobile-link" onclick="closeMenu()" data-i18n="plan1.name">Starter Wave</a>
+    <a href="#plan-build" class="nav__mobile-link" onclick="closeMenu()" data-i18n="plan2.name">Build Wave</a>
+    <a href="#plan-elite" class="nav__mobile-link" onclick="closeMenu()" data-i18n="plan3.name">Elite Wave</a>
   </div>
 
-  <a href="#join" class="nav__mobile-cta" onclick="closeMenu()">Join the Team</a>
+  <a href="#join" class="nav__mobile-cta" onclick="closeMenu()" data-i18n="nav.cta">Join the Team</a>
+
+  <div class="lang-toggle-mobile" role="group" aria-label="Language">
+    <button class="lang-btn active" data-lang="en" onclick="setLang('en');closeMenu()">EN</button>
+    <button class="lang-btn" data-lang="es" onclick="setLang('es');closeMenu()">ES</button>
+  </div>
 </div>
 </header>
 
@@ -386,33 +405,33 @@
   <div class="hero__grid" aria-hidden="true"></div>
   <div class="container">
     <div class="hero__content">
-      <div class="hero__eyebrow">Mexico City Running Team</div>
+      <div class="hero__eyebrow" data-i18n="hero.eyebrow">Mexico City Running Team</div>
       <h1 class="hero__title">
-        <span class="line">Ride the</span>
+        <span class="line" data-i18n="hero.line1">Ride the</span>
         <span class="line wave-text">Wave.</span>
-        <span class="line outline">Run Far.</span>
+        <span class="line outline" data-i18n="hero.line3">Run Far.</span>
       </h1>
-      <p class="hero__desc">Wave One is an elite running community built for athletes who push limits. From first 5K to ultramarathon — we run together.</p>
+      <p class="hero__desc" data-i18n="hero.desc">Wave One is an elite running community built for athletes who push limits. From first 5K to ultramarathon — we run together.</p>
       <div class="hero__actions">
         <a href="#join" class="btn-primary">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          Join the Team
+          <span data-i18n="nav.cta">Join the Team</span>
         </a>
-        <a href="#services" class="btn-ghost">Explore Services</a>
+        <a href="#services" class="btn-ghost" data-i18n="hero.cta2">Explore Services</a>
       </div>
     </div>
   </div>
-  <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><div class="hero__scroll-line"></div></div>
+  <div class="hero__scroll" aria-hidden="true"><span data-i18n="hero.scroll">Scroll</span><div class="hero__scroll-line"></div></div>
 </section>
 
 <!-- STATS -->
 <div class="stats" id="stats" aria-label="Team statistics">
   <div class="container">
     <div class="stats__grid" role="list">
-      <div class="stats__item fu" role="listitem"><div class="stats__num">350+</div><div class="stats__label">Active Members</div></div>
-      <div class="stats__item fu d1" role="listitem"><div class="stats__num">48</div><div class="stats__label">Races Completed</div></div>
-      <div class="stats__item fu d2" role="listitem"><div class="stats__num">12</div><div class="stats__label">Expert Coaches</div></div>
-      <div class="stats__item fu d3" role="listitem"><div class="stats__num">6</div><div class="stats__label">Years Running</div></div>
+      <div class="stats__item fu" role="listitem"><div class="stats__num">350+</div><div class="stats__label" data-i18n="stats.members">Active Members</div></div>
+      <div class="stats__item fu d1" role="listitem"><div class="stats__num">48</div><div class="stats__label" data-i18n="stats.races">Races Completed</div></div>
+      <div class="stats__item fu d2" role="listitem"><div class="stats__num">12</div><div class="stats__label" data-i18n="stats.coaches">Expert Coaches</div></div>
+      <div class="stats__item fu d3" role="listitem"><div class="stats__num">6</div><div class="stats__label" data-i18n="stats.years">Years Running</div></div>
     </div>
   </div>
 </div>
@@ -441,21 +460,21 @@
         </div>
       </div>
       <div>
-        <div class="eyebrow fu">Who We Are</div>
-        <h2 class="sec-title fu d1" id="about-title">One Team.<br/>One Wave.</h2>
-        <p class="sec-sub fu d2">Wave One was born in Mexico City with a single mission: build a running community where every pace is celebrated. We're not just a team — we're a movement.</p>
+        <div class="eyebrow fu" data-i18n="about.eyebrow">Who We Are</div>
+        <h2 class="sec-title fu d1" id="about-title" data-i18n-html="about.title">One Team.<br/>One Wave.</h2>
+        <p class="sec-sub fu d2" data-i18n="about.desc">Wave One was born in Mexico City with a single mission: build a running community where every pace is celebrated. We're not just a team — we're a movement.</p>
         <ul class="about__pills">
           <li class="about__pill fu d2">
             <div class="about__pill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <span>All paces welcome — from 5K to ultramarathon</span>
+            <span data-i18n="about.pill1">All paces welcome — from 5K to ultramarathon</span>
           </li>
           <li class="about__pill fu d3">
             <div class="about__pill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-            <span>Data-driven training plans built around your goals</span>
+            <span data-i18n="about.pill2">Data-driven training plans built around your goals</span>
           </li>
           <li class="about__pill fu d4">
             <div class="about__pill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
-            <span>Weekly group runs every Saturday at Bosque de Chapultepec</span>
+            <span data-i18n="about.pill3">Weekly group runs every Saturday at Bosque de Chapultepec</span>
           </li>
         </ul>
       </div>
@@ -467,58 +486,58 @@
 <section class="section section--alt" id="services" aria-labelledby="services-title">
   <div class="container">
     <div class="sec-header">
-      <div class="eyebrow fu">What We Offer</div>
-      <h2 class="sec-title fu d1" id="services-title">Our Services</h2>
-      <p class="sec-sub fu d2">Everything you need to go from the starting line to the finish line — and beyond.</p>
+      <div class="eyebrow fu" data-i18n="svc.eyebrow">What We Offer</div>
+      <h2 class="sec-title fu d1" id="services-title" data-i18n="svc.title">Our Services</h2>
+      <p class="sec-sub fu d2" data-i18n="svc.desc">Everything you need to go from the starting line to the finish line — and beyond.</p>
     </div>
     <div class="svc-grid">
 
       <article class="svc-card fu" id="svc-group" aria-labelledby="svc-group-title">
         <div class="svc-num">01</div>
         <div class="svc-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <h3 class="svc-title" id="svc-group-title">Group Runs</h3>
-        <p class="svc-desc">Structured weekly group runs across Mexico City's best routes. Multiple pace groups so every runner finds their wave.</p>
-        <div class="svc-tags"><span class="svc-tag">Saturdays 6AM</span><span class="svc-tag">All Paces</span><span class="svc-tag">Free for Members</span></div>
+        <h3 class="svc-title" id="svc-group-title" data-i18n="svc1.title">Group Runs</h3>
+        <p class="svc-desc" data-i18n="svc1.desc">Structured weekly group runs across Mexico City's best routes. Multiple pace groups so every runner finds their wave.</p>
+        <div class="svc-tags"><span class="svc-tag" data-i18n="svc1.tag1">Saturdays 6AM</span><span class="svc-tag" data-i18n="svc1.tag2">All Paces</span><span class="svc-tag" data-i18n="svc1.tag3">Free for Members</span></div>
       </article>
 
       <article class="svc-card svc-card--feat fu d1" id="svc-coaching" aria-labelledby="svc-coaching-title">
         <div class="svc-num">02</div>
         <div class="svc-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
-        <h3 class="svc-title" id="svc-coaching-title">Personal Coaching</h3>
-        <p class="svc-desc">1-on-1 coaching sessions with certified running coaches. Personalized plans, biomechanics analysis, and race strategy.</p>
-        <div class="svc-tags"><span class="svc-tag">1-on-1</span><span class="svc-tag">Video Analysis</span><span class="svc-tag">Race Strategy</span></div>
+        <h3 class="svc-title" id="svc-coaching-title" data-i18n="svc2.title">Personal Coaching</h3>
+        <p class="svc-desc" data-i18n="svc2.desc">1-on-1 coaching sessions with certified running coaches. Personalized plans, biomechanics analysis, and race strategy.</p>
+        <div class="svc-tags"><span class="svc-tag" data-i18n="svc2.tag1">1-on-1</span><span class="svc-tag" data-i18n="svc2.tag2">Video Analysis</span><span class="svc-tag" data-i18n="svc2.tag3">Race Strategy</span></div>
       </article>
 
       <article class="svc-card fu d2" id="svc-race" aria-labelledby="svc-race-title">
         <div class="svc-num">03</div>
         <div class="svc-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-        <h3 class="svc-title" id="svc-race-title">Race Prep</h3>
-        <p class="svc-desc">Dedicated race-day preparation programs with taper strategies, nutrition guidance, and mental conditioning.</p>
-        <div class="svc-tags"><span class="svc-tag">5K to Ultra</span><span class="svc-tag">Nutrition</span><span class="svc-tag">Mental Training</span></div>
+        <h3 class="svc-title" id="svc-race-title" data-i18n="svc3.title">Race Prep</h3>
+        <p class="svc-desc" data-i18n="svc3.desc">Dedicated race-day preparation programs with taper strategies, nutrition guidance, and mental conditioning.</p>
+        <div class="svc-tags"><span class="svc-tag" data-i18n="svc3.tag1">5K to Ultra</span><span class="svc-tag" data-i18n="svc3.tag2">Nutrition</span><span class="svc-tag" data-i18n="svc3.tag3">Mental Training</span></div>
       </article>
 
       <article class="svc-card fu d1" id="svc-strength" aria-labelledby="svc-strength-title">
         <div class="svc-num">04</div>
         <div class="svc-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
-        <h3 class="svc-title" id="svc-strength-title">Strength &amp; Conditioning</h3>
-        <p class="svc-desc">Runner-specific strength training to improve performance, reduce injury risk, and build endurance that lasts.</p>
-        <div class="svc-tags"><span class="svc-tag">Injury Prevention</span><span class="svc-tag">Twice Weekly</span><span class="svc-tag">In-Person</span></div>
+        <h3 class="svc-title" id="svc-strength-title" data-i18n="svc4.title">Strength &amp; Conditioning</h3>
+        <p class="svc-desc" data-i18n="svc4.desc">Runner-specific strength training to improve performance, reduce injury risk, and build endurance that lasts.</p>
+        <div class="svc-tags"><span class="svc-tag" data-i18n="svc4.tag1">Injury Prevention</span><span class="svc-tag" data-i18n="svc4.tag2">Twice Weekly</span><span class="svc-tag" data-i18n="svc4.tag3">In-Person</span></div>
       </article>
 
       <article class="svc-card fu d2" id="svc-community" aria-labelledby="svc-community-title">
         <div class="svc-num">05</div>
         <div class="svc-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <h3 class="svc-title" id="svc-community-title">Community Events</h3>
-        <p class="svc-desc">Monthly social runs, post-race celebrations, guest speaker clinics, and exclusive team challenges to keep you motivated.</p>
-        <div class="svc-tags"><span class="svc-tag">Monthly Events</span><span class="svc-tag">Clinics</span><span class="svc-tag">Challenges</span></div>
+        <h3 class="svc-title" id="svc-community-title" data-i18n="svc5.title">Community Events</h3>
+        <p class="svc-desc" data-i18n="svc5.desc">Monthly social runs, post-race celebrations, guest speaker clinics, and exclusive team challenges to keep you motivated.</p>
+        <div class="svc-tags"><span class="svc-tag" data-i18n="svc5.tag1">Monthly Events</span><span class="svc-tag" data-i18n="svc5.tag2">Clinics</span><span class="svc-tag" data-i18n="svc5.tag3">Challenges</span></div>
       </article>
 
       <article class="svc-card fu d3" id="svc-nutrition" aria-labelledby="svc-nutrition-title">
         <div class="svc-num">06</div>
         <div class="svc-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M20 2v4h4"/><path d="M20 6a6 6 0 0 0-6-6"/></svg></div>
-        <h3 class="svc-title" id="svc-nutrition-title">Nutrition &amp; Recovery</h3>
-        <p class="svc-desc">Sports nutrition consultations and recovery protocols designed specifically for endurance runners at every level.</p>
-        <div class="svc-tags"><span class="svc-tag">Meal Planning</span><span class="svc-tag">Recovery</span><span class="svc-tag">Supplements</span></div>
+        <h3 class="svc-title" id="svc-nutrition-title" data-i18n="svc6.title">Nutrition &amp; Recovery</h3>
+        <p class="svc-desc" data-i18n="svc6.desc">Sports nutrition consultations and recovery protocols designed specifically for endurance runners at every level.</p>
+        <div class="svc-tags"><span class="svc-tag" data-i18n="svc6.tag1">Meal Planning</span><span class="svc-tag" data-i18n="svc6.tag2">Recovery</span><span class="svc-tag" data-i18n="svc6.tag3">Supplements</span></div>
       </article>
 
     </div>
@@ -529,50 +548,50 @@
 <section class="section" id="training" aria-labelledby="training-title">
   <div class="container">
     <div class="sec-header" style="text-align:center;">
-      <div class="eyebrow fu" style="justify-content:center;">Training Programs</div>
-      <h2 class="sec-title fu d1" id="training-title" style="text-align:center;">Find Your Plan</h2>
-      <p class="sec-sub fu d2" style="margin:0 auto;text-align:center;">Structured 12-week programs built for where you are and where you want to go.</p>
+      <div class="eyebrow fu" style="justify-content:center;" data-i18n="plan.eyebrow">Training Programs</div>
+      <h2 class="sec-title fu d1" id="training-title" style="text-align:center;" data-i18n="plan.title">Find Your Plan</h2>
+      <p class="sec-sub fu d2" style="margin:0 auto;text-align:center;" data-i18n="plan.desc">Structured 12-week programs built for where you are and where you want to go.</p>
     </div>
     <div class="plans-grid">
 
       <article class="plan-card fu" id="plan-starter" aria-labelledby="plan-starter-title">
-        <div class="plan-level">Beginner</div>
-        <h3 class="plan-name" id="plan-starter-title">Starter Wave</h3>
-        <p class="plan-desc">Your first steps into the running world. Build base fitness over 12 weeks safely.</p>
+        <div class="plan-level" data-i18n="plan1.level">Beginner</div>
+        <h3 class="plan-name" id="plan-starter-title" data-i18n="plan1.name">Starter Wave</h3>
+        <p class="plan-desc" data-i18n="plan1.desc">Your first steps into the running world. Build base fitness over 12 weeks safely.</p>
         <ul class="plan-feats">
-          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>3 runs per week</li>
-          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Run/walk intervals</li>
-          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Goal: Complete a 5K</li>
-          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Weekly group support</li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="plan1.f1">3 runs per week</span></li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="plan1.f2">Run/walk intervals</span></li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="plan1.f3">Goal: Complete a 5K</span></li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="plan1.f4">Weekly group support</span></li>
         </ul>
-        <a href="#join" class="plan-btn">Start Here</a>
+        <a href="#join" class="plan-btn" data-i18n="plan1.btn">Start Here</a>
       </article>
 
       <article class="plan-card plan-card--pro fu d1" id="plan-build" aria-labelledby="plan-build-title">
-        <div class="plan-level">Intermediate — Most Popular</div>
-        <h3 class="plan-name" id="plan-build-title">Build Wave</h3>
-        <p class="plan-desc">Ready to race? This plan takes you from casual runner to competitive finisher in 12 weeks.</p>
+        <div class="plan-level" data-i18n="plan2.level">Intermediate — Most Popular</div>
+        <h3 class="plan-name" id="plan-build-title" data-i18n="plan2.name">Build Wave</h3>
+        <p class="plan-desc" data-i18n="plan2.desc">Ready to race? This plan takes you from casual runner to competitive finisher in 12 weeks.</p>
         <ul class="plan-feats">
-          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>5 runs per week</li>
-          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tempo + intervals</li>
-          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Goal: 10K or half marathon</li>
-          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Bi-weekly coach check-ins</li>
-          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Strength sessions included</li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="plan2.f1">5 runs per week</span></li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="plan2.f2">Tempo + intervals</span></li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="plan2.f3">Goal: 10K or half marathon</span></li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="plan2.f4">Bi-weekly coach check-ins</span></li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="plan2.f5">Strength sessions included</span></li>
         </ul>
-        <a href="#join" class="plan-btn">Join Build Wave</a>
+        <a href="#join" class="plan-btn" data-i18n="plan2.btn">Join Build Wave</a>
       </article>
 
       <article class="plan-card fu d2" id="plan-elite" aria-labelledby="plan-elite-title">
-        <div class="plan-level">Advanced</div>
-        <h3 class="plan-name" id="plan-elite-title">Elite Wave</h3>
-        <p class="plan-desc">For the competitive runner. Train like the top 1% with periodized programming and expert coaching.</p>
+        <div class="plan-level" data-i18n="plan3.level">Advanced</div>
+        <h3 class="plan-name" id="plan-elite-title" data-i18n="plan3.name">Elite Wave</h3>
+        <p class="plan-desc" data-i18n="plan3.desc">For the competitive runner. Train like the top 1% with periodized programming and expert coaching.</p>
         <ul class="plan-feats">
-          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>6 runs per week</li>
-          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Full periodization</li>
-          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Goal: Marathon / Ultra PR</li>
-          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Weekly coach session</li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="plan3.f1">6 runs per week</span></li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="plan3.f2">Full periodization</span></li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="plan3.f3">Goal: Marathon / Ultra PR</span></li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="plan3.f4">Weekly coach session</span></li>
         </ul>
-        <a href="#join" class="plan-btn">Go Elite</a>
+        <a href="#join" class="plan-btn" data-i18n="plan3.btn">Go Elite</a>
       </article>
 
     </div>
@@ -583,34 +602,34 @@
 <section class="section section--alt" id="events" aria-labelledby="events-title">
   <div class="container">
     <div class="sec-header">
-      <div class="eyebrow fu">2025 Calendar</div>
-      <h2 class="sec-title fu d1" id="events-title">Upcoming Races</h2>
-      <p class="sec-sub fu d2">Train with us, race with us. Members get early registration and team discounts.</p>
+      <div class="eyebrow fu" data-i18n="evt.eyebrow">2025 Calendar</div>
+      <h2 class="sec-title fu d1" id="events-title" data-i18n="evt.title">Upcoming Races</h2>
+      <p class="sec-sub fu d2" data-i18n="evt.desc">Train with us, race with us. Members get early registration and team discounts.</p>
     </div>
     <div class="events-list" role="list">
 
       <article class="event-row fu" role="listitem">
         <div class="event-date"><div class="event-day">10</div><div class="event-month">May</div></div>
         <div><div class="event-name">CDMX Night Run 10K</div><div class="event-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Paseo de la Reforma</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>8:00 PM</span></div></div>
-        <span class="badge badge--open">Open</span>
+        <span class="badge badge--open" data-i18n="badge.open">Open</span>
       </article>
 
       <article class="event-row fu d1" role="listitem">
         <div class="event-date"><div class="event-day">08</div><div class="event-month">Jun</div></div>
         <div><div class="event-name">Bosque de Chapultepec Half Marathon</div><div class="event-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Bosque de Chapultepec</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>6:30 AM</span></div></div>
-        <span class="badge badge--soon">Opening Soon</span>
+        <span class="badge badge--soon" data-i18n="badge.soon">Opening Soon</span>
       </article>
 
       <article class="event-row fu d2" role="listitem">
         <div class="event-date"><div class="event-day">24</div><div class="event-month">Aug</div></div>
         <div><div class="event-name">Wave One Summer 5K Series</div><div class="event-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Parque Hundido</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>7:00 AM</span></div></div>
-        <span class="badge badge--open">Open</span>
+        <span class="badge badge--open" data-i18n="badge.open">Open</span>
       </article>
 
       <article class="event-row fu d3" role="listitem">
         <div class="event-date"><div class="event-day">02</div><div class="event-month">Nov</div></div>
         <div><div class="event-name">Maratón de la Ciudad de México</div><div class="event-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Zócalo, CDMX</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>6:00 AM</span></div></div>
-        <span class="badge badge--full">Sold Out</span>
+        <span class="badge badge--full" data-i18n="badge.full">Sold Out</span>
       </article>
 
     </div>
@@ -621,8 +640,8 @@
 <section class="section" id="testimonials" aria-labelledby="testi-title">
   <div class="container">
     <div class="sec-header" style="text-align:center;">
-      <div class="eyebrow fu" style="justify-content:center;">Member Stories</div>
-      <h2 class="sec-title fu d1" id="testi-title" style="text-align:center;">What Our Runners Say</h2>
+      <div class="eyebrow fu" style="justify-content:center;" data-i18n="testi.eyebrow">Member Stories</div>
+      <h2 class="sec-title fu d1" id="testi-title" style="text-align:center;" data-i18n="testi.title">What Our Runners Say</h2>
     </div>
     <div class="testi-grid">
 
@@ -635,7 +654,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
         <blockquote class="testi-quote">"I joined Wave One as a complete beginner. Eight months later I crossed the finish line of my first half marathon. The coaches and community made all the difference."</blockquote>
-        <div class="testi-author"><div class="testi-avatar" aria-hidden="true">A</div><div><div class="testi-name">Andrea Morales</div><div class="testi-role">Member since 2023 · Half Marathon Finisher</div></div></div>
+        <div class="testi-author"><div class="testi-avatar" aria-hidden="true">A</div><div><div class="testi-name">Andrea Morales</div><div class="testi-role" data-i18n="testi1.role">Member since 2023 · Half Marathon Finisher</div></div></div>
       </article>
 
       <article class="testi-card fu d1">
@@ -647,7 +666,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
         <blockquote class="testi-quote">"The Elite Wave program helped me PR by 18 minutes at the CDMX Marathon. The periodized training and coach access is worth every peso."</blockquote>
-        <div class="testi-author"><div class="testi-avatar" aria-hidden="true">R</div><div><div class="testi-name">Rodrigo Vázquez</div><div class="testi-role">Member since 2022 · Marathon PR: 3:24</div></div></div>
+        <div class="testi-author"><div class="testi-avatar" aria-hidden="true">R</div><div><div class="testi-name">Rodrigo Vázquez</div><div class="testi-role" data-i18n="testi2.role">Member since 2022 · Marathon PR: 3:24</div></div></div>
       </article>
 
       <article class="testi-card fu d2">
@@ -659,7 +678,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
         <blockquote class="testi-quote">"Saturday group runs are the highlight of my week. Wave One is so much more than training — it's a lifestyle and a family."</blockquote>
-        <div class="testi-author"><div class="testi-avatar" aria-hidden="true">C</div><div><div class="testi-name">Carmen Ríos</div><div class="testi-role">Member since 2024 · 10K Racer</div></div></div>
+        <div class="testi-author"><div class="testi-avatar" aria-hidden="true">C</div><div><div class="testi-name">Carmen Ríos</div><div class="testi-role" data-i18n="testi3.role">Member since 2024 · 10K Racer</div></div></div>
       </article>
 
     </div>
@@ -671,12 +690,12 @@
   <div class="join__bg" aria-hidden="true"></div>
   <div class="container">
     <div class="join__content">
-      <h2 class="join__title" id="join-title"><span class="wave-text">Ready to</span><br>Ride the Wave?</h2>
-      <p class="join__desc">Drop your email below and we'll send you everything you need to get started. No commitment, just running.</p>
+      <h2 class="join__title" id="join-title" data-i18n-html="join.title"><span class="wave-text">Ready to</span><br>Ride the Wave?</h2>
+      <p class="join__desc" data-i18n="join.desc">Drop your email below and we'll send you everything you need to get started. No commitment, just running.</p>
       <form class="join__form" onsubmit="handleJoin(event)" aria-label="Join Wave One" novalidate>
-        <label for="joinEmail" class="sr-only">Your email address</label>
-        <input type="email" id="joinEmail" class="join__input" placeholder="your@email.com" autocomplete="email" required aria-required="true" />
-        <button type="submit" class="btn-primary">Join Now <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <label for="joinEmail" class="sr-only" data-i18n="join.label">Your email address</label>
+        <input type="email" id="joinEmail" class="join__input" placeholder="your@email.com" autocomplete="email" required aria-required="true" data-i18n-placeholder="join.placeholder" />
+        <button type="submit" class="btn-primary"><span data-i18n="join.btn">Join Now</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
       </form>
       <p id="joinMsg" role="status" aria-live="polite" style="margin-top:16px;font-size:14px;min-height:20px;"></p>
     </div>
@@ -694,7 +713,7 @@
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 22 C8 14,14 10,18 16 C22 22,28 18,32 10" stroke="#00c8ff" stroke-width="3" stroke-linecap="round"/><path d="M4 26 C9 19,15 16,18 21 C21 26,27 23,32 16" stroke="#00c8ff" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>
           <span class="nav__logo-text">Wave<span>One</span></span>
         </a>
-        <p class="footer-brand-text">Mexico City's premier running community. Training together, racing together, growing together.</p>
+        <p class="footer-brand-text" data-i18n="footer.brand">Mexico City's premier running community. Training together, racing together, growing together.</p>
         <div class="footer-socials" aria-label="Social media">
           <a href="#" class="footer-social" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
           <a href="#" class="footer-social" aria-label="Strava"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
@@ -702,7 +721,7 @@
         </div>
       </div>
       <div>
-        <div class="footer-col-title">Services</div>
+        <div class="footer-col-title" data-i18n="nav.services">Services</div>
         <ul class="footer-links">
           <li><a href="#svc-group">Group Runs</a></li>
           <li><a href="#svc-coaching">Personal Coaching</a></li>
@@ -713,7 +732,7 @@
         </ul>
       </div>
       <div>
-        <div class="footer-col-title">Training</div>
+        <div class="footer-col-title" data-i18n="nav.training">Training</div>
         <ul class="footer-links">
           <li><a href="#plan-starter">Starter Wave</a></li>
           <li><a href="#plan-build">Build Wave</a></li>
@@ -722,7 +741,7 @@
         </ul>
       </div>
       <div>
-        <div class="footer-col-title">Navigate</div>
+        <div class="footer-col-title" data-i18n="mob.nav">Navigate</div>
         <ul class="footer-links">
           <li><a href="#about">About Us</a></li>
           <li><a href="#events">Events</a></li>
@@ -732,8 +751,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2025 Wave One Running Team. Mexico City.</span>
-      <span>Made for runners, by runners.</span>
+      <span data-i18n="footer.copy">&copy; 2025 Wave One Running Team. Mexico City.</span>
+      <span data-i18n="footer.made">Made for runners, by runners.</span>
     </div>
   </div>
 </footer>
@@ -763,15 +782,112 @@
   menuClose.addEventListener('click', closeMenu);
   mobileMenu.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
+  // ── i18n ──
+  const i18n = {
+    en: {
+      'nav.about':'About','nav.services':'Services','nav.training':'Training','nav.events':'Events','nav.members':'Members','nav.cta':'Join the Team',
+      'nav.train.starter':'Starter Wave — Beginner','nav.train.build':'Build Wave — Intermediate','nav.train.elite':'Elite Wave — Advanced',
+      'mob.nav':'Navigate','plan.eyebrow':'Training Programs',
+      'hero.eyebrow':'Mexico City Running Team','hero.line1':'Ride the','hero.line3':'Run Far.','hero.cta2':'Explore Services','hero.scroll':'Scroll',
+      'hero.desc':'Wave One is an elite running community built for athletes who push limits. From first 5K to ultramarathon — we run together.',
+      'stats.members':'Active Members','stats.races':'Races Completed','stats.coaches':'Expert Coaches','stats.years':'Years Running',
+      'about.eyebrow':'Who We Are','about.title':'One Team.<br/>One Wave.',
+      'about.desc':"Wave One was born in Mexico City with a single mission: build a running community where every pace is celebrated. We're not just a team — we're a movement.",
+      'about.pill1':'All paces welcome — from 5K to ultramarathon','about.pill2':'Data-driven training plans built around your goals','about.pill3':'Weekly group runs every Saturday at Bosque de Chapultepec',
+      'svc.eyebrow':'What We Offer','svc.title':'Our Services','svc.desc':'Everything you need to go from the starting line to the finish line — and beyond.',
+      'svc1.title':'Group Runs','svc1.desc':"Structured weekly group runs across Mexico City's best routes. Multiple pace groups so every runner finds their wave.",'svc1.tag1':'Saturdays 6AM','svc1.tag2':'All Paces','svc1.tag3':'Free for Members',
+      'svc2.title':'Personal Coaching','svc2.desc':'1-on-1 coaching sessions with certified running coaches. Personalized plans, biomechanics analysis, and race strategy.','svc2.tag1':'1-on-1','svc2.tag2':'Video Analysis','svc2.tag3':'Race Strategy',
+      'svc3.title':'Race Prep','svc3.desc':'Dedicated race-day preparation programs with taper strategies, nutrition guidance, and mental conditioning.','svc3.tag1':'5K to Ultra','svc3.tag2':'Nutrition','svc3.tag3':'Mental Training',
+      'svc4.title':'Strength & Conditioning','svc4.desc':'Runner-specific strength training to improve performance, reduce injury risk, and build endurance that lasts.','svc4.tag1':'Injury Prevention','svc4.tag2':'Twice Weekly','svc4.tag3':'In-Person',
+      'svc5.title':'Community Events','svc5.desc':'Monthly social runs, post-race celebrations, guest speaker clinics, and exclusive team challenges to keep you motivated.','svc5.tag1':'Monthly Events','svc5.tag2':'Clinics','svc5.tag3':'Challenges',
+      'svc6.title':'Nutrition & Recovery','svc6.desc':'Sports nutrition consultations and recovery protocols designed specifically for endurance runners at every level.','svc6.tag1':'Meal Planning','svc6.tag2':'Recovery','svc6.tag3':'Supplements',
+      'plan.title':'Find Your Plan','plan.desc':'Structured 12-week programs built for where you are and where you want to go.',
+      'plan1.level':'Beginner','plan1.name':'Starter Wave','plan1.desc':'Your first steps into the running world. Build base fitness over 12 weeks safely.','plan1.f1':'3 runs per week','plan1.f2':'Run/walk intervals','plan1.f3':'Goal: Complete a 5K','plan1.f4':'Weekly group support','plan1.btn':'Start Here',
+      'plan2.level':'Intermediate — Most Popular','plan2.name':'Build Wave','plan2.desc':'Ready to race? This plan takes you from casual runner to competitive finisher in 12 weeks.','plan2.f1':'5 runs per week','plan2.f2':'Tempo + intervals','plan2.f3':'Goal: 10K or half marathon','plan2.f4':'Bi-weekly coach check-ins','plan2.f5':'Strength sessions included','plan2.btn':'Join Build Wave',
+      'plan3.level':'Advanced','plan3.name':'Elite Wave','plan3.desc':'For the competitive runner. Train like the top 1% with periodized programming and expert coaching.','plan3.f1':'6 runs per week','plan3.f2':'Full periodization','plan3.f3':'Goal: Marathon / Ultra PR','plan3.f4':'Weekly coach session','plan3.btn':'Go Elite',
+      'evt.eyebrow':'2025 Calendar','evt.title':'Upcoming Races','evt.desc':'Train with us, race with us. Members get early registration and team discounts.',
+      'badge.open':'Open','badge.soon':'Opening Soon','badge.full':'Sold Out',
+      'testi.eyebrow':'Member Stories','testi.title':'What Our Runners Say',
+      'testi1.role':'Member since 2023 · Half Marathon Finisher','testi2.role':'Member since 2022 · Marathon PR: 3:24','testi3.role':'Member since 2024 · 10K Racer',
+      'join.title':'<span class="wave-text">Ready to</span><br>Ride the Wave?','join.desc':"Drop your email below and we'll send you everything you need to get started. No commitment, just running.",'join.label':'Your email address','join.placeholder':'your@email.com','join.btn':'Join Now',
+      'join.success':"You're on the wave! We'll be in touch soon.",'join.invalid':'Please enter a valid email address.','join.error':'Something went wrong. Try again.','join.network':'Network error. Please try again.',
+      'footer.brand':"Mexico City's premier running community. Training together, racing together, growing together.",'footer.copy':'© 2025 Wave One Running Team. Mexico City.','footer.made':'Made for runners, by runners.',
+    },
+    es: {
+      'nav.about':'Nosotros','nav.services':'Servicios','nav.training':'Entrenamiento','nav.events':'Eventos','nav.members':'Miembros','nav.cta':'Únete al Equipo',
+      'nav.train.starter':'Ola Inicial — Principiante','nav.train.build':'Ola Media — Intermedio','nav.train.elite':'Ola Élite — Avanzado',
+      'mob.nav':'Navegar','plan.eyebrow':'Planes de Entrenamiento',
+      'hero.eyebrow':'Equipo de Corredores CDMX','hero.line1':'Súbete a la','hero.line3':'Corre Lejos.','hero.cta2':'Ver Servicios','hero.scroll':'Desliza',
+      'hero.desc':'Wave One es una comunidad élite de running para atletas que superan límites. Desde tu primer 5K hasta el ultramaratón — corremos juntos.',
+      'stats.members':'Miembros Activos','stats.races':'Carreras Completadas','stats.coaches':'Coaches Expertos','stats.years':'Años Corriendo',
+      'about.eyebrow':'Quiénes Somos','about.title':'Un Equipo.<br/>Una Ola.',
+      'about.desc':'Wave One nació en la Ciudad de México con una sola misión: construir una comunidad de running donde cada ritmo sea celebrado. No somos solo un equipo — somos un movimiento.',
+      'about.pill1':'Todos los ritmos bienvenidos — del 5K al ultramaratón','about.pill2':'Planes de entrenamiento basados en datos y tus objetivos','about.pill3':'Corridas grupales cada sábado en el Bosque de Chapultepec',
+      'svc.eyebrow':'Lo Que Ofrecemos','svc.title':'Nuestros Servicios','svc.desc':'Todo lo que necesitas para ir de la línea de salida a la de llegada — y más allá.',
+      'svc1.title':'Corridas Grupales','svc1.desc':'Corridas grupales estructuradas por las mejores rutas de CDMX. Múltiples grupos de ritmo para que cada corredor encuentre su ola.','svc1.tag1':'Sábados 6AM','svc1.tag2':'Todos los Ritmos','svc1.tag3':'Gratis para Miembros',
+      'svc2.title':'Coaching Personal','svc2.desc':'Sesiones 1 a 1 con coaches certificados. Planes personalizados, análisis de biomecánica y estrategia de carrera.','svc2.tag1':'1 a 1','svc2.tag2':'Análisis en Video','svc2.tag3':'Estrategia de Carrera',
+      'svc3.title':'Preparación para Carreras','svc3.desc':'Programas de preparación con estrategias de taper, guía nutricional y acondicionamiento mental.','svc3.tag1':'5K a Ultra','svc3.tag2':'Nutrición','svc3.tag3':'Entrenamiento Mental',
+      'svc4.title':'Fuerza y Acondicionamiento','svc4.desc':'Entrenamiento de fuerza específico para corredores para mejorar rendimiento, reducir lesiones y construir resistencia duradera.','svc4.tag1':'Prevención de Lesiones','svc4.tag2':'Dos veces por semana','svc4.tag3':'Presencial',
+      'svc5.title':'Eventos Comunitarios','svc5.desc':'Corridas sociales mensuales, celebraciones post-carrera, clínicas con invitados y retos exclusivos del equipo.','svc5.tag1':'Eventos Mensuales','svc5.tag2':'Clínicas','svc5.tag3':'Retos',
+      'svc6.title':'Nutrición y Recuperación','svc6.desc':'Consultas de nutrición deportiva y protocolos de recuperación diseñados específicamente para corredores de resistencia.','svc6.tag1':'Plan de Alimentación','svc6.tag2':'Recuperación','svc6.tag3':'Suplementos',
+      'plan.title':'Encuentra Tu Plan','plan.desc':'Programas estructurados de 12 semanas diseñados para donde estás y a donde quieres llegar.',
+      'plan1.level':'Principiante','plan1.name':'Ola Inicial','plan1.desc':'Tus primeros pasos en el mundo del running. Construye tu base física en 12 semanas de forma segura.','plan1.f1':'3 corridas por semana','plan1.f2':'Intervalos correr/caminar','plan1.f3':'Meta: Completar un 5K','plan1.f4':'Apoyo grupal semanal','plan1.btn':'Empieza Aquí',
+      'plan2.level':'Intermedio — Más Popular','plan2.name':'Ola Media','plan2.desc':'¿Listo para competir? Este plan te lleva de corredor casual a finalista competitivo en 12 semanas.','plan2.f1':'5 corridas por semana','plan2.f2':'Tempo + intervalos','plan2.f3':'Meta: 10K o medio maratón','plan2.f4':'Revisiones quincenales con coach','plan2.f5':'Sesiones de fuerza incluidas','plan2.btn':'Únete a Ola Media',
+      'plan3.level':'Avanzado','plan3.name':'Ola Élite','plan3.desc':'Para el corredor competitivo. Entrena como el top 1% con programación periodizada y coaching experto.','plan3.f1':'6 corridas por semana','plan3.f2':'Periodización completa','plan3.f3':'Meta: Maratón / Ultra PR','plan3.f4':'Sesión semanal con coach','plan3.btn':'Ir a Élite',
+      'evt.eyebrow':'Calendario 2025','evt.title':'Próximas Carreras','evt.desc':'Entrena con nosotros, compite con nosotros. Los miembros obtienen registro anticipado y descuentos de equipo.',
+      'badge.open':'Abierto','badge.soon':'Próximamente','badge.full':'Agotado',
+      'testi.eyebrow':'Historias de Miembros','testi.title':'Lo Que Dicen Nuestros Corredores',
+      'testi1.role':'Miembro desde 2023 · Finisher de Medio Maratón','testi2.role':'Miembro desde 2022 · PR Maratón: 3:24','testi3.role':'Miembro desde 2024 · Corredor de 10K',
+      'join.title':'<span class="wave-text">¿Listo para</span><br>Subirse a la Ola?','join.desc':'Deja tu email y te enviaremos todo lo que necesitas para empezar. Sin compromiso, solo running.','join.label':'Tu dirección de email','join.placeholder':'tu@email.com','join.btn':'Únete Ahora',
+      'join.success':'¡Estás en la ola! Nos pondremos en contacto pronto.','join.invalid':'Por favor ingresa un email válido.','join.error':'Algo salió mal. Intenta de nuevo.','join.network':'Error de red. Por favor intenta de nuevo.',
+      'footer.brand':'La comunidad de running líder en CDMX. Entrenando juntos, compitiendo juntos, creciendo juntos.','footer.copy':'© 2025 Wave One Running Team. Ciudad de México.','footer.made':'Hecho para corredores, por corredores.',
+    }
+  };
+
+  let currentLang = localStorage.getItem('wave-lang') || 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    const t = i18n[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => { if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { if (t[el.dataset.i18nHtml]) el.innerHTML = t[el.dataset.i18nHtml]; });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { if (t[el.dataset.i18nPlaceholder]) el.placeholder = t[el.dataset.i18nPlaceholder]; });
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+    document.documentElement.lang = lang;
+    localStorage.setItem('wave-lang', lang);
+  }
+
+  // Apply saved language on load
+  if (currentLang === 'es') setLang('es');
+
   // Join form
-  function handleJoin(e) {
+  async function handleJoin(e) {
     e.preventDefault();
     const input = document.getElementById('joinEmail');
     const msg = document.getElementById('joinMsg');
+    const btn = e.target.querySelector('button[type="submit"]');
+    const t = i18n[currentLang];
     if (!input.value || !input.validity.valid) {
-      msg.style.color = '#ff6b6b'; msg.textContent = 'Please enter a valid email address.'; input.focus(); return;
+      msg.style.color = '#ff6b6b'; msg.textContent = t['join.invalid']; input.focus(); return;
     }
-    msg.style.color = 'var(--c-primary)'; msg.textContent = "You're on the wave! We'll be in touch soon."; input.value = '';
+    btn.disabled = true; btn.querySelector('span').textContent = currentLang === 'es' ? 'Enviando…' : 'Sending…';
+    try {
+      const res = await fetch('https://formspree.io/f/xrereaew', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: input.value })
+      });
+      if (res.ok) {
+        msg.style.color = 'var(--c-primary)'; msg.textContent = t['join.success']; input.value = '';
+      } else {
+        const data = await res.json();
+        msg.style.color = '#ff6b6b'; msg.textContent = data.errors ? data.errors.map(e => e.message).join(', ') : t['join.error'];
+      }
+    } catch {
+      msg.style.color = '#ff6b6b'; msg.textContent = t['join.network'];
+    } finally {
+      btn.disabled = false; btn.innerHTML = `<span data-i18n="join.btn">${t['join.btn']}</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+    }
   }
 
   // Scroll fade-up
