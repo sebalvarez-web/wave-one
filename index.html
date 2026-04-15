@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wave One Running Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --c-bg:       #060810;
+      --c-surface:  #0d1120;
+      --c-surface2: #131928;
+      --c-border:   rgba(255,255,255,0.08);
+      --c-primary:  #00c8ff;
+      --c-accent:   #0ff;
+      --c-text:     #f0f4ff;
+      --c-muted:    #8896b0;
+      --fd: 'Barlow Condensed', sans-serif;
+      --fb: 'Barlow', sans-serif;
+      --r-sm: 6px; --r-md: 12px; --r-lg: 20px;
+      --tr: 200ms ease;
+      --glow: 0 0 40px rgba(0,200,255,0.18);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--fb); background: var(--c-bg); color: var(--c-text); line-height: 1.6; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+    /* ── NAV ── */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 18px 0; transition: background var(--tr), padding var(--tr); }
+    .nav.scrolled { background: rgba(6,8,16,.9); backdrop-filter: blur(16px); padding: 12px 0; border-bottom: 1px solid var(--c-border); }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+
+    /* logo */
+    .nav__logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav__logo-text { font-family: var(--fd); font-size: 22px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .nav__logo-text span { color: var(--c-primary); }
+
+    /* desktop links */
+    .nav__links { display: flex; align-items: center; gap: 4px; }
+    .nav__item { position: relative; }
+    .nav__link {
+      display: flex; align-items: center; gap: 5px;
+      padding: 8px 14px; border-radius: var(--r-sm);
+      font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
+      color: var(--c-muted); transition: color var(--tr), background var(--tr);
+      white-space: nowrap;
+    }
+    .nav__link:hover, .nav__link:focus, .nav__item:hover .nav__link { color: var(--c-text); background: rgba(255,255,255,.04); }
+    .nav__link svg { transition: transform var(--tr); }
+    .nav__item:hover .nav__link svg { transform: rotate(180deg); }
+
+    /* dropdown */
+    .nav__dropdown {
+      position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+      min-width: 220px;
+      background: #0d1422; border: 1px solid var(--c-border); border-radius: var(--r-md);
+      box-shadow: 0 16px 48px rgba(0,0,0,.6);
+      padding: 8px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity var(--tr), transform var(--tr), visibility var(--tr);
+      transform: translateX(-50%) translateY(-6px);
+    }
+    .nav__item:hover .nav__dropdown,
+    .nav__item:focus-within .nav__dropdown {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav__drop-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; color: var(--c-muted);
+      transition: color var(--tr), background var(--tr);
+    }
+    .nav__drop-link:hover, .nav__drop-link:focus { color: var(--c-text); background: rgba(0,200,255,.07); }
+    .nav__drop-link svg { color: var(--c-primary); flex-shrink: 0; }
+    .nav__drop-divider { height: 1px; background: var(--c-border); margin: 6px 0; }
+
+    .nav__cta {
+      display: inline-flex; align-items: center; padding: 10px 20px;
+      background: var(--c-primary); color: #000;
+      font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      border-radius: var(--r-sm); flex-shrink: 0;
+      transition: background var(--tr), transform var(--tr), box-shadow var(--tr);
+    }
+    .nav__cta:hover { background: var(--c-accent); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,200,255,.4); }
+
+    /* hamburger */
+    .nav__menu-btn { display: none; flex-direction: column; gap: 5px; padding: 8px; }
+    .nav__menu-btn span { display: block; width: 22px; height: 2px; background: var(--c-text); border-radius: 2px; transition: transform var(--tr), opacity var(--tr); }
+
+    /* mobile overlay */
+    .nav__mobile { display: none; position: fixed; inset: 0; background: rgba(6,8,16,.97); backdrop-filter: blur(20px); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 0; overflow-y: auto; padding: 80px 24px 40px; }
+    .nav__mobile.open { display: flex; }
+    .nav__mobile-section { width: 100%; max-width: 360px; margin-bottom: 24px; }
+    .nav__mobile-heading { font-family: var(--fd); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c-primary); padding: 0 8px; margin-bottom: 8px; }
+    .nav__mobile-link { display: flex; align-items: center; gap: 10px; padding: 12px 8px; font-family: var(--fd); font-size: 24px; font-weight: 700; text-transform: uppercase; color: var(--c-text); border-bottom: 1px solid var(--c-border); transition: color var(--tr); }
+    .nav__mobile-link:hover { color: var(--c-primary); }
+    .nav__mobile-link svg { color: var(--c-primary); }
+    .nav__mobile-close { position: absolute; top: 20px; right: 20px; font-size: 28px; color: var(--c-muted); padding: 8px; transition: color var(--tr); }
+    .nav__mobile-close:hover { color: var(--c-text); }
+    .nav__mobile-cta { display: block; margin-top: 24px; padding: 16px; text-align: center; background: var(--c-primary); color: #000; font-family: var(--fd); font-size: 20px; font-weight: 800; text-transform: uppercase; border-radius: var(--r-sm); width: 100%; max-width: 360px; }
+
+    @media (max-width: 900px) { .nav__links { display: none; } .nav__cta { display: none; } .nav__menu-btn { display: flex; } }
+
+    /* ── SECTION SCROLL OFFSET ── */
+    section[id], div[id] { scroll-margin-top: 80px; }
+
+    /* ── HERO ── */
+    .hero { position: relative; min-height: 100dvh; display: flex; align-items: center; overflow: hidden; }
+    .hero__bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(0,200,255,.12) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 80% 20%, rgba(0,200,255,.06) 0%, transparent 60%), var(--c-bg); }
+    .hero__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,200,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,200,255,.04) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%); }
+    .hero__content { position: relative; z-index: 1; padding: 140px 0 80px; }
+    .hero__eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--c-primary); margin-bottom: 24px; }
+    .hero__eyebrow::before { content: ''; display: inline-block; width: 32px; height: 2px; background: var(--c-primary); border-radius: 2px; }
+    .hero__title { font-family: var(--fd); font-size: clamp(64px, 10vw, 130px); font-weight: 900; line-height: .92; letter-spacing: -.01em; text-transform: uppercase; margin-bottom: 32px; }
+    .hero__title .line { display: block; }
+    .hero__title .outline { color: transparent; -webkit-text-stroke: 2px var(--c-primary); }
+    .wave-text { background: linear-gradient(90deg, var(--c-primary), #6ee7ff, var(--c-primary)); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: shimmer 4s linear infinite; }
+    @keyframes shimmer { to { background-position: 200% center; } }
+    .hero__desc { font-size: 18px; font-weight: 300; color: var(--c-muted); max-width: 520px; margin-bottom: 48px; line-height: 1.7; }
+    .hero__actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; background: var(--c-primary); color: #000; font-family: var(--fd); font-size: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: var(--r-sm); transition: background var(--tr), transform var(--tr), box-shadow var(--tr); }
+    .btn-primary:hover { background: var(--c-accent); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,200,255,.45); }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; border: 1px solid var(--c-border); color: var(--c-text); font-family: var(--fd); font-size: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border-radius: var(--r-sm); transition: border-color var(--tr), background var(--tr), transform var(--tr); }
+    .btn-ghost:hover { border-color: var(--c-primary); background: rgba(0,200,255,.06); transform: translateY(-2px); }
+    .hero__scroll { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--c-muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .hero__scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--c-primary), transparent); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+
+    /* ── STATS ── */
+    .stats { background: var(--c-surface); border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); }
+    .stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stats__item { padding: 32px 24px; text-align: center; border-right: 1px solid var(--c-border); }
+    .stats__item:last-child { border-right: none; }
+    .stats__num { font-family: var(--fd); font-size: 48px; font-weight: 900; color: var(--c-primary); line-height: 1; margin-bottom: 6px; }
+    .stats__label { font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted); }
+    @media (max-width: 768px) { .stats__grid { grid-template-columns: repeat(2, 1fr); } .stats__item:nth-child(2) { border-right: none; } .stats__item:nth-child(3), .stats__item:nth-child(4) { border-top: 1px solid var(--c-border); } }
+
+    /* ── SECTIONS ── */
+    .section { padding: 100px 0; }
+    .section--alt { background: var(--c-surface); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--c-primary); margin-bottom: 16px; }
+    .eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--c-primary); border-radius: 2px; }
+    .sec-title { font-family: var(--fd); font-size: clamp(36px, 5vw, 60px); font-weight: 800; line-height: 1; letter-spacing: -.01em; text-transform: uppercase; margin-bottom: 20px; }
+    .sec-sub { font-size: 17px; font-weight: 300; color: var(--c-muted); max-width: 560px; line-height: 1.7; }
+    .sec-header { margin-bottom: 64px; }
+
+    /* ── ABOUT ── */
+    .about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about__img-wrap { aspect-ratio: 4/5; border-radius: var(--r-lg); overflow: hidden; background: var(--c-surface2); display: flex; align-items: center; justify-content: center; position: relative; }
+    .about__img-wrap::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, #0d1120, #0a1628, #061020); }
+    .about__badge { position: absolute; bottom: -24px; right: -24px; width: 120px; height: 120px; background: var(--c-primary); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: var(--glow); }
+    .about__badge-num { font-family: var(--fd); font-size: 32px; font-weight: 900; color: #000; line-height: 1; }
+    .about__badge-txt { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(0,0,0,.7); text-align: center; line-height: 1.3; }
+    .about__pills { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+    .about__pill { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: var(--c-surface2); border: 1px solid var(--c-border); border-radius: var(--r-md); transition: border-color var(--tr), background var(--tr); }
+    .about__pill:hover { border-color: rgba(0,200,255,.3); background: rgba(0,200,255,.04); }
+    .about__pill-icon { width: 40px; height: 40px; flex-shrink: 0; background: rgba(0,200,255,.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .about__pill-icon svg { color: var(--c-primary); }
+    @media (max-width: 768px) { .about__grid { grid-template-columns: 1fr; gap: 56px; } .about__badge { width: 96px; height: 96px; } }
+
+    /* ── SERVICES ── */
+    .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .svc-card { position: relative; padding: 40px 32px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-lg); overflow: hidden; transition: border-color var(--tr), transform var(--tr), box-shadow var(--tr); }
+    .svc-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,200,255,.06), transparent 60%); opacity: 0; transition: opacity var(--tr); }
+    .svc-card:hover { border-color: rgba(0,200,255,.35); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,.4); }
+    .svc-card:hover::before { opacity: 1; }
+    .svc-card--feat { background: linear-gradient(135deg, rgba(0,200,255,.12), rgba(0,200,255,.04)); border-color: rgba(0,200,255,.4); }
+    .svc-card--feat::after { content: 'POPULAR'; position: absolute; top: 20px; right: 20px; font-size: 10px; font-weight: 700; letter-spacing: .12em; padding: 4px 10px; background: var(--c-primary); color: #000; border-radius: 20px; }
+    .svc-num { font-family: var(--fd); font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--c-primary); margin-bottom: 20px; }
+    .svc-icon { width: 56px; height: 56px; margin-bottom: 24px; background: rgba(0,200,255,.1); border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; }
+    .svc-icon svg { color: var(--c-primary); }
+    .svc-title { font-family: var(--fd); font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 12px; line-height: 1.1; }
+    .svc-desc { font-size: 15px; font-weight: 300; color: var(--c-muted); line-height: 1.65; margin-bottom: 28px; }
+    .svc-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .svc-tag { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--c-border); border-radius: 20px; color: var(--c-muted); }
+    @media (max-width: 1024px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .svc-grid { grid-template-columns: 1fr; } }
+
+    /* ── TRAINING PLANS ── */
+    .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .plan-card { padding: 40px 32px; background: var(--c-surface2); border: 1px solid var(--c-border); border-radius: var(--r-lg); display: flex; flex-direction: column; transition: border-color var(--tr), transform var(--tr); }
+    .plan-card:hover { border-color: rgba(0,200,255,.3); transform: translateY(-4px); }
+    .plan-card--pro { background: var(--c-surface); border-color: var(--c-primary); box-shadow: 0 0 40px rgba(0,200,255,.1); position: relative; overflow: hidden; }
+    .plan-card--pro::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--c-primary), #6ee7ff); }
+    .plan-level { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); margin-bottom: 12px; }
+    .plan-name { font-family: var(--fd); font-size: 28px; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 8px; line-height: 1; }
+    .plan-desc { font-size: 14px; color: var(--c-muted); line-height: 1.6; margin-bottom: 32px; }
+    .plan-feats { flex: 1; display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+    .plan-feat { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; }
+    .plan-feat svg { flex-shrink: 0; margin-top: 2px; color: var(--c-primary); }
+    .plan-btn { display: block; padding: 14px; text-align: center; font-family: var(--fd); font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: var(--r-sm); border: 1px solid var(--c-border); color: var(--c-text); transition: all var(--tr); }
+    .plan-btn:hover { background: rgba(0,200,255,.08); border-color: var(--c-primary); color: var(--c-primary); }
+    .plan-card--pro .plan-btn { background: var(--c-primary); color: #000; border-color: var(--c-primary); }
+    .plan-card--pro .plan-btn:hover { background: var(--c-accent); box-shadow: 0 4px 20px rgba(0,200,255,.4); }
+    @media (max-width: 768px) { .plans-grid { grid-template-columns: 1fr; } }
+
+    /* ── EVENTS ── */
+    .events-list { display: flex; flex-direction: column; gap: 16px; }
+    .event-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 24px; align-items: center; padding: 24px 32px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-md); transition: border-color var(--tr), background var(--tr); }
+    .event-row:hover { border-color: rgba(0,200,255,.3); background: rgba(0,200,255,.03); }
+    .event-date { text-align: center; }
+    .event-day { font-family: var(--fd); font-size: 40px; font-weight: 900; color: var(--c-primary); line-height: 1; }
+    .event-month { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted); }
+    .event-name { font-family: var(--fd); font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 4px; }
+    .event-meta { font-size: 13px; color: var(--c-muted); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .event-meta span { display: flex; align-items: center; gap: 4px; }
+    .badge { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; white-space: nowrap; }
+    .badge--open { background: rgba(0,200,255,.12); color: var(--c-primary); }
+    .badge--soon { background: rgba(255,183,0,.12); color: #ffb700; }
+    .badge--full { background: rgba(255,255,255,.06); color: var(--c-muted); }
+    @media (max-width: 640px) { .event-row { grid-template-columns: 70px 1fr; } .badge { display: none; } }
+
+    /* ── TESTIMONIALS ── */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testi-card { padding: 36px 32px; background: var(--c-surface2); border: 1px solid var(--c-border); border-radius: var(--r-lg); transition: border-color var(--tr); }
+    .testi-card:hover { border-color: rgba(0,200,255,.25); }
+    .testi-stars { display: flex; gap: 4px; margin-bottom: 20px; }
+    .testi-stars svg { color: #ffb700; }
+    .testi-quote { font-size: 16px; font-weight: 300; line-height: 1.7; margin-bottom: 28px; }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--c-primary), #0055aa); display: flex; align-items: center; justify-content: center; font-family: var(--fd); font-size: 18px; font-weight: 700; color: #000; }
+    .testi-name { font-weight: 600; font-size: 15px; }
+    .testi-role { font-size: 12px; color: var(--c-muted); margin-top: 2px; }
+    @media (max-width: 1024px) { .testi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .testi-grid { grid-template-columns: 1fr; } }
+
+    /* ── JOIN ── */
+    .join { padding: 120px 0; text-align: center; position: relative; overflow: hidden; }
+    .join__bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 80% at 50% 100%, rgba(0,200,255,.1), transparent 70%); }
+    .join__content { position: relative; z-index: 1; }
+    .join__title { font-family: var(--fd); font-size: clamp(48px, 8vw, 96px); font-weight: 900; line-height: .95; text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 24px; }
+    .join__desc { font-size: 18px; font-weight: 300; color: var(--c-muted); max-width: 480px; margin: 0 auto 48px; line-height: 1.7; }
+    .join__form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; max-width: 500px; margin: 0 auto; }
+    .join__input { flex: 1; min-width: 240px; padding: 16px 20px; background: var(--c-surface2); border: 1px solid var(--c-border); border-radius: var(--r-sm); color: var(--c-text); font: inherit; font-size: 15px; outline: none; transition: border-color var(--tr); }
+    .join__input:focus { border-color: var(--c-primary); }
+    .join__input::placeholder { color: var(--c-muted); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--c-surface); border-top: 1px solid var(--c-border); padding: 64px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 64px; }
+    .footer-brand-text { font-size: 14px; font-weight: 300; color: var(--c-muted); line-height: 1.7; margin: 16px 0 24px; }
+    .footer-socials { display: flex; gap: 12px; }
+    .footer-social { width: 40px; height: 40px; background: var(--c-surface2); border: 1px solid var(--c-border); border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; color: var(--c-muted); transition: all var(--tr); }
+    .footer-social:hover { border-color: var(--c-primary); color: var(--c-primary); background: rgba(0,200,255,.08); }
+    .footer-col-title { font-family: var(--fd); font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--c-text); margin-bottom: 20px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 14px; color: var(--c-muted); transition: color var(--tr); }
+    .footer-links a:hover { color: var(--c-text); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 32px; border-top: 1px solid var(--c-border); font-size: 13px; color: var(--c-muted); flex-wrap: wrap; gap: 16px; }
+    @media (max-width: 1024px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    /* ── FADE-UP ANIMATIONS ── */
+    .fu { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .fu.vis { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; } .d4 { transition-delay: .4s; }
+
+    /* ── BACK TO TOP ── */
+    .back-top { position: fixed; bottom: 32px; right: 32px; width: 44px; height: 44px; background: var(--c-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000; box-shadow: 0 4px 20px rgba(0,200,255,.4); opacity: 0; visibility: hidden; transition: opacity var(--tr), transform var(--tr), visibility var(--tr); z-index: 90; }
+    .back-top.show { opacity: 1; visibility: visible; }
+    .back-top:hover { transform: translateY(-3px); }
+  </style>
+</head>
+<body>
+<a href="#main" class="sr-only" style="position:absolute;top:0;left:0;z-index:999;padding:12px 20px;background:var(--c-primary);color:#000;font-weight:700;">Skip to main content</a>
+
+<!-- NAV -->
+<header>
+<nav class="nav" id="nav" aria-label="Main navigation">
+  <div class="container">
+    <div class="nav__inner">
+
+      <a href="#hero" class="nav__logo" aria-label="Wave One — back to top">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M4 22 C8 14,14 10,18 16 C22 22,28 18,32 10" stroke="#00c8ff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M4 26 C9 19,15 16,18 21 C21 26,27 23,32 16" stroke="#00c8ff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+        </svg>
+        <span class="nav__logo-text">Wave<span>One</span></span>
+      </a>
+
+      <ul class="nav__links" role="list">
+
+        <!-- About -->
+        <li class="nav__item" role="listitem">
+          <a href="#about" class="nav__link">About</a>
+        </li>
+
+        <!-- Services dropdown -->
+        <li class="nav__item" role="listitem">
+          <a href="#services" class="nav__link" aria-haspopup="true">
+            Services
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="nav__dropdown" role="menu">
+            <a href="#svc-group" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Group Runs</a>
+            <a href="#svc-coaching" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Personal Coaching</a>
+            <a href="#svc-race" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Race Prep</a>
+            <div class="nav__drop-divider"></div>
+            <a href="#svc-strength" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Strength &amp; Conditioning</a>
+            <a href="#svc-community" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Community Events</a>
+            <a href="#svc-nutrition" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M20 2v4h4"/><path d="M20 6a6 6 0 0 0-6-6"/></svg>Nutrition &amp; Recovery</a>
+          </div>
+        </li>
+
+        <!-- Training dropdown -->
+        <li class="nav__item" role="listitem">
+          <a href="#training" class="nav__link" aria-haspopup="true">
+            Training
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="nav__dropdown" role="menu">
+            <a href="#plan-starter" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Starter Wave — Beginner</a>
+            <a href="#plan-build" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Build Wave — Intermediate</a>
+            <a href="#plan-elite" class="nav__drop-link" role="menuitem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Elite Wave — Advanced</a>
+          </div>
+        </li>
+
+        <!-- Events -->
+        <li class="nav__item" role="listitem">
+          <a href="#events" class="nav__link">Events</a>
+        </li>
+
+        <!-- Members -->
+        <li class="nav__item" role="listitem">
+          <a href="#testimonials" class="nav__link">Members</a>
+        </li>
+
+      </ul>
+
+      <a href="#join" class="nav__cta">Join the Team</a>
+
+      <button class="nav__menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="nav__mobile" id="mobileMenu" role="dialog" aria-label="Navigation menu" aria-modal="true">
+  <button class="nav__mobile-close" id="menuClose" aria-label="Close menu">&times;</button>
+
+  <div class="nav__mobile-section">
+    <div class="nav__mobile-heading">Navigate</div>
+    <a href="#about" class="nav__mobile-link" onclick="closeMenu()">About</a>
+    <a href="#events" class="nav__mobile-link" onclick="closeMenu()">Events</a>
+    <a href="#testimonials" class="nav__mobile-link" onclick="closeMenu()">Members</a>
+  </div>
+
+  <div class="nav__mobile-section">
+    <div class="nav__mobile-heading">Services</div>
+    <a href="#svc-group" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Group Runs</a>
+    <a href="#svc-coaching" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Personal Coaching</a>
+    <a href="#svc-race" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Race Prep</a>
+    <a href="#svc-strength" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>Strength &amp; Conditioning</a>
+    <a href="#svc-community" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Community Events</a>
+    <a href="#svc-nutrition" class="nav__mobile-link" onclick="closeMenu()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>Nutrition &amp; Recovery</a>
+  </div>
+
+  <div class="nav__mobile-section">
+    <div class="nav__mobile-heading">Training Plans</div>
+    <a href="#plan-starter" class="nav__mobile-link" onclick="closeMenu()">Starter Wave</a>
+    <a href="#plan-build" class="nav__mobile-link" onclick="closeMenu()">Build Wave</a>
+    <a href="#plan-elite" class="nav__mobile-link" onclick="closeMenu()">Elite Wave</a>
+  </div>
+
+  <a href="#join" class="nav__mobile-cta" onclick="closeMenu()">Join the Team</a>
+</div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="hero" aria-label="Hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__eyebrow">Mexico City Running Team</div>
+      <h1 class="hero__title">
+        <span class="line">Ride the</span>
+        <span class="line wave-text">Wave.</span>
+        <span class="line outline">Run Far.</span>
+      </h1>
+      <p class="hero__desc">Wave One is an elite running community built for athletes who push limits. From first 5K to ultramarathon — we run together.</p>
+      <div class="hero__actions">
+        <a href="#join" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Join the Team
+        </a>
+        <a href="#services" class="btn-ghost">Explore Services</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><div class="hero__scroll-line"></div></div>
+</section>
+
+<!-- STATS -->
+<div class="stats" id="stats" aria-label="Team statistics">
+  <div class="container">
+    <div class="stats__grid" role="list">
+      <div class="stats__item fu" role="listitem"><div class="stats__num">350+</div><div class="stats__label">Active Members</div></div>
+      <div class="stats__item fu d1" role="listitem"><div class="stats__num">48</div><div class="stats__label">Races Completed</div></div>
+      <div class="stats__item fu d2" role="listitem"><div class="stats__num">12</div><div class="stats__label">Expert Coaches</div></div>
+      <div class="stats__item fu d3" role="listitem"><div class="stats__num">6</div><div class="stats__label">Years Running</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="about__grid">
+      <div class="fu" style="position:relative;">
+        <div class="about__img-wrap">
+          <svg width="200" height="240" viewBox="0 0 220 260" fill="none" aria-hidden="true" style="position:relative;z-index:1;opacity:.7;">
+            <circle cx="110" cy="40" r="22" fill="#00c8ff" opacity=".8"/>
+            <path d="M110 62 L95 110 L75 145" stroke="#00c8ff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M110 62 L125 110 L148 140" stroke="#00c8ff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M95 110 L70 125" stroke="#00c8ff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M125 110 L150 105" stroke="#00c8ff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M75 145 L62 175 M75 145 L90 170" stroke="#00c8ff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M148 140 L140 172 M148 140 L162 165" stroke="#00c8ff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M20 220 C40 205,60 215,80 205 C100 195,120 210,140 200 C160 190,180 205,200 195" stroke="#00c8ff" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".3"/>
+            <path d="M20 232 C40 217,60 227,80 217 C100 207,120 222,140 212 C160 202,180 217,200 207" stroke="#00c8ff" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".2"/>
+          </svg>
+        </div>
+        <div class="about__badge" aria-label="Established 2019 in CDMX">
+          <div class="about__badge-num">2019</div>
+          <div class="about__badge-txt">Est.<br/>CDMX</div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow fu">Who We Are</div>
+        <h2 class="sec-title fu d1" id="about-title">One Team.<br/>One Wave.</h2>
+        <p class="sec-sub fu d2">Wave One was born in Mexico City with a single mission: build a running community where every pace is celebrated. We're not just a team — we're a movement.</p>
+        <ul class="about__pills">
+          <li class="about__pill fu d2">
+            <div class="about__pill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <span>All paces welcome — from 5K to ultramarathon</span>
+          </li>
+          <li class="about__pill fu d3">
+            <div class="about__pill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <span>Data-driven training plans built around your goals</span>
+          </li>
+          <li class="about__pill fu d4">
+            <div class="about__pill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+            <span>Weekly group runs every Saturday at Bosque de Chapultepec</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section--alt" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="sec-header">
+      <div class="eyebrow fu">What We Offer</div>
+      <h2 class="sec-title fu d1" id="services-title">Our Services</h2>
+      <p class="sec-sub fu d2">Everything you need to go from the starting line to the finish line — and beyond.</p>
+    </div>
+    <div class="svc-grid">
+
+      <article class="svc-card fu" id="svc-group" aria-labelledby="svc-group-title">
+        <div class="svc-num">01</div>
+        <div class="svc-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3 class="svc-title" id="svc-group-title">Group Runs</h3>
+        <p class="svc-desc">Structured weekly group runs across Mexico City's best routes. Multiple pace groups so every runner finds their wave.</p>
+        <div class="svc-tags"><span class="svc-tag">Saturdays 6AM</span><span class="svc-tag">All Paces</span><span class="svc-tag">Free for Members</span></div>
+      </article>
+
+      <article class="svc-card svc-card--feat fu d1" id="svc-coaching" aria-labelledby="svc-coaching-title">
+        <div class="svc-num">02</div>
+        <div class="svc-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h3 class="svc-title" id="svc-coaching-title">Personal Coaching</h3>
+        <p class="svc-desc">1-on-1 coaching sessions with certified running coaches. Personalized plans, biomechanics analysis, and race strategy.</p>
+        <div class="svc-tags"><span class="svc-tag">1-on-1</span><span class="svc-tag">Video Analysis</span><span class="svc-tag">Race Strategy</span></div>
+      </article>
+
+      <article class="svc-card fu d2" id="svc-race" aria-labelledby="svc-race-title">
+        <div class="svc-num">03</div>
+        <div class="svc-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3 class="svc-title" id="svc-race-title">Race Prep</h3>
+        <p class="svc-desc">Dedicated race-day preparation programs with taper strategies, nutrition guidance, and mental conditioning.</p>
+        <div class="svc-tags"><span class="svc-tag">5K to Ultra</span><span class="svc-tag">Nutrition</span><span class="svc-tag">Mental Training</span></div>
+      </article>
+
+      <article class="svc-card fu d1" id="svc-strength" aria-labelledby="svc-strength-title">
+        <div class="svc-num">04</div>
+        <div class="svc-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+        <h3 class="svc-title" id="svc-strength-title">Strength &amp; Conditioning</h3>
+        <p class="svc-desc">Runner-specific strength training to improve performance, reduce injury risk, and build endurance that lasts.</p>
+        <div class="svc-tags"><span class="svc-tag">Injury Prevention</span><span class="svc-tag">Twice Weekly</span><span class="svc-tag">In-Person</span></div>
+      </article>
+
+      <article class="svc-card fu d2" id="svc-community" aria-labelledby="svc-community-title">
+        <div class="svc-num">05</div>
+        <div class="svc-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3 class="svc-title" id="svc-community-title">Community Events</h3>
+        <p class="svc-desc">Monthly social runs, post-race celebrations, guest speaker clinics, and exclusive team challenges to keep you motivated.</p>
+        <div class="svc-tags"><span class="svc-tag">Monthly Events</span><span class="svc-tag">Clinics</span><span class="svc-tag">Challenges</span></div>
+      </article>
+
+      <article class="svc-card fu d3" id="svc-nutrition" aria-labelledby="svc-nutrition-title">
+        <div class="svc-num">06</div>
+        <div class="svc-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M20 2v4h4"/><path d="M20 6a6 6 0 0 0-6-6"/></svg></div>
+        <h3 class="svc-title" id="svc-nutrition-title">Nutrition &amp; Recovery</h3>
+        <p class="svc-desc">Sports nutrition consultations and recovery protocols designed specifically for endurance runners at every level.</p>
+        <div class="svc-tags"><span class="svc-tag">Meal Planning</span><span class="svc-tag">Recovery</span><span class="svc-tag">Supplements</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING PLANS -->
+<section class="section" id="training" aria-labelledby="training-title">
+  <div class="container">
+    <div class="sec-header" style="text-align:center;">
+      <div class="eyebrow fu" style="justify-content:center;">Training Programs</div>
+      <h2 class="sec-title fu d1" id="training-title" style="text-align:center;">Find Your Plan</h2>
+      <p class="sec-sub fu d2" style="margin:0 auto;text-align:center;">Structured 12-week programs built for where you are and where you want to go.</p>
+    </div>
+    <div class="plans-grid">
+
+      <article class="plan-card fu" id="plan-starter" aria-labelledby="plan-starter-title">
+        <div class="plan-level">Beginner</div>
+        <h3 class="plan-name" id="plan-starter-title">Starter Wave</h3>
+        <p class="plan-desc">Your first steps into the running world. Build base fitness over 12 weeks safely.</p>
+        <ul class="plan-feats">
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>3 runs per week</li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Run/walk intervals</li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Goal: Complete a 5K</li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Weekly group support</li>
+        </ul>
+        <a href="#join" class="plan-btn">Start Here</a>
+      </article>
+
+      <article class="plan-card plan-card--pro fu d1" id="plan-build" aria-labelledby="plan-build-title">
+        <div class="plan-level">Intermediate — Most Popular</div>
+        <h3 class="plan-name" id="plan-build-title">Build Wave</h3>
+        <p class="plan-desc">Ready to race? This plan takes you from casual runner to competitive finisher in 12 weeks.</p>
+        <ul class="plan-feats">
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>5 runs per week</li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tempo + intervals</li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Goal: 10K or half marathon</li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Bi-weekly coach check-ins</li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Strength sessions included</li>
+        </ul>
+        <a href="#join" class="plan-btn">Join Build Wave</a>
+      </article>
+
+      <article class="plan-card fu d2" id="plan-elite" aria-labelledby="plan-elite-title">
+        <div class="plan-level">Advanced</div>
+        <h3 class="plan-name" id="plan-elite-title">Elite Wave</h3>
+        <p class="plan-desc">For the competitive runner. Train like the top 1% with periodized programming and expert coaching.</p>
+        <ul class="plan-feats">
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>6 runs per week</li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Full periodization</li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Goal: Marathon / Ultra PR</li>
+          <li class="plan-feat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Weekly coach session</li>
+        </ul>
+        <a href="#join" class="plan-btn">Go Elite</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="section section--alt" id="events" aria-labelledby="events-title">
+  <div class="container">
+    <div class="sec-header">
+      <div class="eyebrow fu">2025 Calendar</div>
+      <h2 class="sec-title fu d1" id="events-title">Upcoming Races</h2>
+      <p class="sec-sub fu d2">Train with us, race with us. Members get early registration and team discounts.</p>
+    </div>
+    <div class="events-list" role="list">
+
+      <article class="event-row fu" role="listitem">
+        <div class="event-date"><div class="event-day">10</div><div class="event-month">May</div></div>
+        <div><div class="event-name">CDMX Night Run 10K</div><div class="event-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Paseo de la Reforma</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>8:00 PM</span></div></div>
+        <span class="badge badge--open">Open</span>
+      </article>
+
+      <article class="event-row fu d1" role="listitem">
+        <div class="event-date"><div class="event-day">08</div><div class="event-month">Jun</div></div>
+        <div><div class="event-name">Bosque de Chapultepec Half Marathon</div><div class="event-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Bosque de Chapultepec</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>6:30 AM</span></div></div>
+        <span class="badge badge--soon">Opening Soon</span>
+      </article>
+
+      <article class="event-row fu d2" role="listitem">
+        <div class="event-date"><div class="event-day">24</div><div class="event-month">Aug</div></div>
+        <div><div class="event-name">Wave One Summer 5K Series</div><div class="event-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Parque Hundido</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>7:00 AM</span></div></div>
+        <span class="badge badge--open">Open</span>
+      </article>
+
+      <article class="event-row fu d3" role="listitem">
+        <div class="event-date"><div class="event-day">02</div><div class="event-month">Nov</div></div>
+        <div><div class="event-name">Maratón de la Ciudad de México</div><div class="event-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Zócalo, CDMX</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>6:00 AM</span></div></div>
+        <span class="badge badge--full">Sold Out</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials" aria-labelledby="testi-title">
+  <div class="container">
+    <div class="sec-header" style="text-align:center;">
+      <div class="eyebrow fu" style="justify-content:center;">Member Stories</div>
+      <h2 class="sec-title fu d1" id="testi-title" style="text-align:center;">What Our Runners Say</h2>
+    </div>
+    <div class="testi-grid">
+
+      <article class="testi-card fu">
+        <div class="testi-stars" aria-label="5 out of 5 stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote class="testi-quote">"I joined Wave One as a complete beginner. Eight months later I crossed the finish line of my first half marathon. The coaches and community made all the difference."</blockquote>
+        <div class="testi-author"><div class="testi-avatar" aria-hidden="true">A</div><div><div class="testi-name">Andrea Morales</div><div class="testi-role">Member since 2023 · Half Marathon Finisher</div></div></div>
+      </article>
+
+      <article class="testi-card fu d1">
+        <div class="testi-stars" aria-label="5 out of 5 stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote class="testi-quote">"The Elite Wave program helped me PR by 18 minutes at the CDMX Marathon. The periodized training and coach access is worth every peso."</blockquote>
+        <div class="testi-author"><div class="testi-avatar" aria-hidden="true">R</div><div><div class="testi-name">Rodrigo Vázquez</div><div class="testi-role">Member since 2022 · Marathon PR: 3:24</div></div></div>
+      </article>
+
+      <article class="testi-card fu d2">
+        <div class="testi-stars" aria-label="5 out of 5 stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote class="testi-quote">"Saturday group runs are the highlight of my week. Wave One is so much more than training — it's a lifestyle and a family."</blockquote>
+        <div class="testi-author"><div class="testi-avatar" aria-hidden="true">C</div><div><div class="testi-name">Carmen Ríos</div><div class="testi-role">Member since 2024 · 10K Racer</div></div></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- JOIN CTA -->
+<section class="join" id="join" aria-labelledby="join-title">
+  <div class="join__bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="join__content">
+      <h2 class="join__title" id="join-title"><span class="wave-text">Ready to</span><br>Ride the Wave?</h2>
+      <p class="join__desc">Drop your email below and we'll send you everything you need to get started. No commitment, just running.</p>
+      <form class="join__form" onsubmit="handleJoin(event)" aria-label="Join Wave One" novalidate>
+        <label for="joinEmail" class="sr-only">Your email address</label>
+        <input type="email" id="joinEmail" class="join__input" placeholder="your@email.com" autocomplete="email" required aria-required="true" />
+        <button type="submit" class="btn-primary">Join Now <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </form>
+      <p id="joinMsg" role="status" aria-live="polite" style="margin-top:16px;font-size:14px;min-height:20px;"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#hero" class="nav__logo" aria-label="Wave One — back to top" style="display:inline-flex;">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 22 C8 14,14 10,18 16 C22 22,28 18,32 10" stroke="#00c8ff" stroke-width="3" stroke-linecap="round"/><path d="M4 26 C9 19,15 16,18 21 C21 26,27 23,32 16" stroke="#00c8ff" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>
+          <span class="nav__logo-text">Wave<span>One</span></span>
+        </a>
+        <p class="footer-brand-text">Mexico City's premier running community. Training together, racing together, growing together.</p>
+        <div class="footer-socials" aria-label="Social media">
+          <a href="#" class="footer-social" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" class="footer-social" aria-label="Strava"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="#" class="footer-social" aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#svc-group">Group Runs</a></li>
+          <li><a href="#svc-coaching">Personal Coaching</a></li>
+          <li><a href="#svc-race">Race Prep</a></li>
+          <li><a href="#svc-strength">Strength &amp; Conditioning</a></li>
+          <li><a href="#svc-community">Community Events</a></li>
+          <li><a href="#svc-nutrition">Nutrition &amp; Recovery</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Training</div>
+        <ul class="footer-links">
+          <li><a href="#plan-starter">Starter Wave</a></li>
+          <li><a href="#plan-build">Build Wave</a></li>
+          <li><a href="#plan-elite">Elite Wave</a></li>
+          <li><a href="#events">Race Calendar</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#testimonials">Member Stories</a></li>
+          <li><a href="#join">Join Now</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Wave One Running Team. Mexico City.</span>
+      <span>Made for runners, by runners.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<a href="#hero" class="back-top" id="backTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+</a>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 60);
+    backTop.classList.toggle('show', y > 400);
+  }, { passive: true });
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const menuClose = document.getElementById('menuClose');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function openMenu() { mobileMenu.classList.add('open'); menuBtn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; menuClose.focus(); }
+  function closeMenu() { mobileMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; menuBtn.focus(); }
+  menuBtn.addEventListener('click', openMenu);
+  menuClose.addEventListener('click', closeMenu);
+  mobileMenu.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  // Join form
+  function handleJoin(e) {
+    e.preventDefault();
+    const input = document.getElementById('joinEmail');
+    const msg = document.getElementById('joinMsg');
+    if (!input.value || !input.validity.valid) {
+      msg.style.color = '#ff6b6b'; msg.textContent = 'Please enter a valid email address.'; input.focus(); return;
+    }
+    msg.style.color = 'var(--c-primary)'; msg.textContent = "You're on the wave! We'll be in touch soon."; input.value = '';
+  }
+
+  // Scroll fade-up
+  const fus = document.querySelectorAll('.fu');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  fus.forEach(el => obs.observe(el));
+
+  // Stat counters
+  function countUp(el, target, suffix) {
+    let s = 0;
+    const step = ts => {
+      if (!s) s = ts;
+      const p = Math.min((ts - s) / 1800, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(e * target) + suffix;
+      if (p < 1) requestAnimationFrame(step); else el.textContent = target + suffix;
+    };
+    requestAnimationFrame(step);
+  }
+  const statsObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = e.target.querySelectorAll('.stats__num');
+        [[350,'+'],[48,''],[12,''],[6,'']].forEach(([t,s],i) => { if(nums[i]) countUp(nums[i],t,s); });
+        statsObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const sg = document.querySelector('.stats__grid');
+  if (sg) statsObs.observe(sg);
+</script>
+</body>
+</html>
